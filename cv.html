@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+        document.documentElement.classList.remove('light', 'dark');
+        document.documentElement.classList.add(saved);
+      } else {
+        document.documentElement.classList.remove('light', 'dark');
+        document.documentElement.classList.add(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      }
+    } catch {}
+  </script>
+  <title>Curriculum Vitae | The Strategic Scholar</title>
+  <meta name="description" content="Curriculum Vitae of Y. L. Daham H. Yakandawala — R&amp;D Team Lead, Software Engineer, Public Speaking Coach, and AI Researcher."/>
+  <meta name="author" content="Y. L. Daham H. Yakandawala"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2300113a'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23f7e382'%3ESS%3C/text%3E%3C/svg%3E"/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="tailwind-config.js"></script>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-tertiary-fixed selection:text-on-tertiary-fixed">
+  <!-- TopNavBar -->
+  <header class="sticky top-0 w-full z-50 glass-nav shadow-sm dark:shadow-none">
+    <nav class="flex justify-between items-center px-6 md:px-8 py-4 max-w-7xl mx-auto" aria-label="Primary">
+      <a href="index.html" class="text-xl font-bold tracking-tighter text-blue-900 dark:text-blue-50 font-['Manrope']">
+        The Strategic Scholar
+      </a>
+      <div class="hidden md:flex items-center gap-8 font-['Manrope'] tracking-tight font-semibold">
+        <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-50 transition-colors" href="index.html">Home</a>
+        <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-50 transition-colors" href="about.html">About</a>
+        <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-50 transition-colors" href="research.html">Research</a>
+        <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-50 transition-colors" href="teaching.html">Teaching</a>
+        <a class="text-blue-900 dark:text-blue-50 border-b-2 border-amber-500 pb-1 transition-colors" href="cv.html" aria-current="page">CV</a>
+        <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-50 transition-colors" href="contact.html">Contact</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-900 transition-all theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+          <span class="material-symbols-outlined text-blue-900 dark:text-blue-100" aria-hidden="true">dark_mode</span>
+        </button>
+        <button type="button" id="mobile-nav-open" class="md:hidden p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-900 transition-all" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <span class="material-symbols-outlined text-blue-900 dark:text-blue-100" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <dialog id="mobile-nav-drawer" class="nav-drawer" aria-label="Site navigation">
+    <div class="flex flex-col h-full p-6">
+      <div class="flex items-center justify-between pb-6 border-b border-outline-variant/30">
+        <a href="index.html" class="text-lg font-bold tracking-tighter text-primary font-headline">The Strategic Scholar</a>
+        <button type="button" id="mobile-nav-close" class="p-2 rounded-full hover:bg-surface-container transition-colors" aria-label="Close navigation menu" autofocus>
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <ul class="flex flex-col gap-2 py-6 font-headline font-semibold text-base">
+        <li><a class="block px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="index.html">Home</a></li>
+        <li><a class="block px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="about.html">About</a></li>
+        <li><a class="block px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="research.html">Research</a></li>
+        <li><a class="block px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="teaching.html">Teaching</a></li>
+        <li><a class="block px-4 py-3 rounded-lg bg-secondary-container text-primary font-bold" href="cv.html" aria-current="page">CV</a></li>
+        <li><a class="block px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <main class="max-w-7xl mx-auto py-16">
+    <!-- Header Section -->
+    <section class="academic-margin mb-20 md:mb-24">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div>
+          <h1 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter text-primary mb-6">
+            Professional <br/>
+            <span class="text-tertiary">Trajectory.</span>
+          </h1>
+          <p class="max-w-2xl text-lg text-on-surface-variant leading-relaxed">
+            A synthesis of military discipline and technological innovation. This dossier outlines years of leadership across defense software engineering, R&amp;D, communication coaching, and ICT education.
+          </p>
+        </div>
+        <div class="no-print shrink-0">
+          <button type="button" id="print-cv-btn" class="bg-primary text-on-primary px-7 py-4 rounded-md font-headline font-bold text-sm tracking-wide hover:bg-primary-container transition-colors inline-flex items-center gap-2 shadow-sm">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">picture_as_pdf</span>
+            <span>Print / Save CV as PDF</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section class="mb-24 md:mb-32">
+      <div class="academic-margin">
+        <h2 class="font-headline text-3xl font-bold tracking-tight text-primary mb-12 flex items-center gap-4">
+          <span class="w-12 h-[2px] bg-primary"></span>
+          Professional Experience
+        </h2>
+        <div class="space-y-4">
+          <!-- Item 1 -->
+          <div class="grid md:grid-cols-[170px_1fr] group rounded-lg overflow-hidden">
+            <div class="py-4 md:py-8 px-6 md:px-0 md:pr-8 border-b md:border-b-0 md:border-r border-outline-variant/30 text-left md:text-right bg-surface-container-low md:bg-transparent">
+              <span class="font-headline text-sm font-bold text-primary tracking-widest uppercase">2026 Jan — Present</span>
+            </div>
+            <div class="bg-surface-container-high p-6 md:p-8 group-hover:bg-surface-container-highest transition-colors relative overflow-hidden">
+              <div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary"></div>
+              <h3 class="font-headline text-xl font-bold text-primary">Research &amp; Development Team Lead</h3>
+              <p class="text-tertiary font-semibold mb-4 tracking-tight">Sri Lanka Air Force (SLAF)</p>
+              <p class="text-on-surface-variant leading-relaxed max-w-3xl">
+                Leading high-level R&amp;D projects focusing on strategic surveillance systems and integrated defense software. Coordinating multidisciplinary teams to deliver mission-critical infrastructure.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="grid md:grid-cols-[170px_1fr] group rounded-lg overflow-hidden">
+            <div class="py-4 md:py-8 px-6 md:px-0 md:pr-8 border-b md:border-b-0 md:border-r border-outline-variant/30 text-left md:text-right bg-surface-container-low md:bg-transparent">
+              <span class="font-headline text-sm font-bold text-primary/70 tracking-widest uppercase">2025 — Present</span>
+            </div>
+            <div class="bg-surface-container-low p-6 md:p-8 group-hover:bg-surface-container transition-colors relative">
+              <h3 class="font-headline text-xl font-bold text-primary">Software Engineer</h3>
+              <p class="text-primary/70 font-semibold mb-4 tracking-tight">SLAF No 01 IT Wing</p>
+              <p class="text-on-surface-variant leading-relaxed max-w-3xl">
+                Engineering secure internal frameworks for administrative and logistics management. Focused on system optimization and data integrity across legacy military networks.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="grid md:grid-cols-[170px_1fr] group rounded-lg overflow-hidden">
+            <div class="py-4 md:py-8 px-6 md:px-0 md:pr-8 border-b md:border-b-0 md:border-r border-outline-variant/30 text-left md:text-right bg-surface-container-low md:bg-transparent">
+              <span class="font-headline text-sm font-bold text-primary/70 tracking-widest uppercase">2024</span>
+            </div>
+            <div class="bg-surface-container-high p-6 md:p-8 group-hover:bg-surface-container-highest transition-colors relative">
+              <h3 class="font-headline text-xl font-bold text-primary">Intern Software Engineer</h3>
+              <p class="text-primary/70 font-semibold mb-4 tracking-tight">Human Rights Commission Sri Lanka (HRCSL)</p>
+              <p class="text-on-surface-variant leading-relaxed max-w-3xl">
+                Developed case management modules for the Human Rights Commission. Implemented streamlined workflows for digital reporting and documentation.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="grid md:grid-cols-[170px_1fr] group rounded-lg overflow-hidden">
+            <div class="py-4 md:py-8 px-6 md:px-0 md:pr-8 border-b md:border-b-0 md:border-r border-outline-variant/30 text-left md:text-right bg-surface-container-low md:bg-transparent">
+              <span class="font-headline text-sm font-bold text-primary/70 tracking-widest uppercase">2018 — 2025</span>
+            </div>
+            <div class="bg-surface-container-low p-6 md:p-8 group-hover:bg-surface-container transition-colors relative">
+              <h3 class="font-headline text-xl font-bold text-primary">Public Speaking Coach, Freelance Compeer &amp; Radio Personality</h3>
+              <p class="text-primary/70 font-semibold mb-4 tracking-tight">Independent</p>
+              <p class="text-on-surface-variant leading-relaxed max-w-3xl">
+                Delivering professional communication coaching and managing public events as a lead compeer and media personality.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="grid md:grid-cols-[170px_1fr] group rounded-lg overflow-hidden">
+            <div class="py-4 md:py-8 px-6 md:px-0 md:pr-8 border-b md:border-b-0 md:border-r border-outline-variant/30 text-left md:text-right bg-surface-container-low md:bg-transparent">
+              <span class="font-headline text-sm font-bold text-primary/70 tracking-widest uppercase">2019 — 2020</span>
+            </div>
+            <div class="bg-surface-container-high p-6 md:p-8 group-hover:bg-surface-container-highest transition-colors relative">
+              <h3 class="font-headline text-xl font-bold text-primary">Freelance ICT Tutor</h3>
+              <p class="text-primary/70 font-semibold mb-4 tracking-tight">Independent</p>
+              <p class="text-on-surface-variant leading-relaxed max-w-3xl">
+                Conducted specialized ICT training sessions, covering fundamental programming concepts and systems hardware for diverse learner cohorts.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Engineering Projects -->
+    <section class="mb-24 md:mb-32">
+      <div class="academic-margin">
+        <h2 class="font-headline text-3xl font-bold tracking-tight text-primary mb-12 flex items-center gap-4">
+          <span class="w-12 h-[2px] bg-primary"></span>
+          Key Engineering Projects
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="p-8 border border-outline-variant/30 hover:border-tertiary transition-colors bg-surface-container-lowest rounded-lg">
+            <div class="flex items-start justify-between mb-4">
+              <h3 class="font-headline text-xl font-bold text-primary">Sentinel Inventory Management System</h3>
+              <span class="material-symbols-outlined text-tertiary" aria-hidden="true">inventory</span>
+            </div>
+            <p class="text-tertiary text-xs font-bold uppercase tracking-widest mb-3">Solo Project | HRCSL</p>
+            <p class="text-on-surface-variant text-sm leading-relaxed">
+              Comprehensive inventory management for IT infrastructure covering acquisitions, allocations, repairs, and upgrades. Engineered to streamline asset tracking within the Human Rights Commission.
+            </p>
+          </div>
+
+          <div class="p-8 border border-outline-variant/30 hover:border-tertiary transition-colors bg-surface-container-lowest rounded-lg">
+            <div class="flex items-start justify-between mb-4">
+              <h3 class="font-headline text-xl font-bold text-primary">NEMIS</h3>
+              <span class="material-symbols-outlined text-tertiary" aria-hidden="true">account_balance</span>
+            </div>
+            <p class="text-tertiary text-xs font-bold uppercase tracking-widest mb-3">National Level | Collaboration</p>
+            <p class="text-on-surface-variant text-sm leading-relaxed">
+              National Education Management Information System. Contributed to the initial development stages of this foundational national-level infrastructure for educational data management.
+            </p>
+          </div>
+
+          <div class="p-8 border border-outline-variant/30 hover:border-tertiary transition-colors bg-surface-container-lowest rounded-lg">
+            <div class="flex items-start justify-between mb-4">
+              <h3 class="font-headline text-xl font-bold text-primary">Biometric Authentication Integration</h3>
+              <span class="material-symbols-outlined text-tertiary" aria-hidden="true">fingerprint</span>
+            </div>
+            <p class="text-tertiary text-xs font-bold uppercase tracking-widest mb-3">Defense Technology | SLAF</p>
+            <p class="text-on-surface-variant text-sm leading-relaxed">
+              Integrated fingerprint detection for weapon management. Developed a local agent Windows service and APIs to bridge central databases, scanners, and web applications.
+            </p>
+          </div>
+
+          <div class="p-8 border border-outline-variant/30 hover:border-tertiary transition-colors bg-surface-container-lowest rounded-lg">
+            <div class="flex items-start justify-between mb-4">
+              <h3 class="font-headline text-xl font-bold text-primary">Weapon Simulator Enhancement</h3>
+              <span class="material-symbols-outlined text-tertiary" aria-hidden="true">precision_manufacturing</span>
+            </div>
+            <p class="text-tertiary text-xs font-bold uppercase tracking-widest mb-3">Tactical Training | SLAF</p>
+            <p class="text-on-surface-variant text-sm leading-relaxed">
+              Substantial improvements to the weapon simulator architecture used for synthetic weapons training, enhancing realism and data collection for trainee performance analysis.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid: Skills & Leadership -->
+    <section class="mb-24 md:mb-32 academic-margin">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Leadership -->
+        <div class="md:col-span-2 bg-primary p-8 md:p-12 text-on-primary rounded-xl relative overflow-hidden group">
+          <div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity pointer-events-none">
+            <span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">military_tech</span>
+          </div>
+          <h2 class="font-headline text-3xl font-bold mb-8">Leadership &amp; Command</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 relative z-10">
+            <div>
+              <span class="block text-tertiary-fixed font-headline text-sm font-bold tracking-widest uppercase mb-2">Academic Authority</span>
+              <h3 class="text-xl font-bold mb-2">Academy Under Officer</h3>
+              <p class="text-on-primary/80 text-sm leading-relaxed">Direct command of cadet wings, ensuring discipline and operational readiness during Academy tenure.</p>
+            </div>
+            <div>
+              <span class="block text-tertiary-fixed font-headline text-sm font-bold tracking-widest uppercase mb-2">Civic Leadership</span>
+              <h3 class="text-xl font-bold mb-2">Leo Club President</h3>
+              <p class="text-on-primary/80 text-sm leading-relaxed">Managed high-impact social responsibility initiatives and youth empowerment programs.</p>
+            </div>
+            <div class="sm:col-span-2">
+              <span class="block text-tertiary-fixed font-headline text-sm font-bold tracking-widest uppercase mb-2">Communication Strategy</span>
+              <h3 class="text-xl font-bold mb-2">Toastmasters VP</h3>
+              <p class="text-on-primary/80 text-sm leading-relaxed">Spearheaded educational growth and membership engagement for high-performance communication cohorts.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Core Capabilities -->
+        <div class="bg-surface-container-lowest p-8 border-l-4 border-tertiary shadow-sm flex flex-col justify-between rounded-r-xl">
+          <div>
+            <h2 class="font-headline text-xl font-bold text-primary mb-6">Core Specializations</h2>
+            <ul class="space-y-4">
+              <li class="flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-tertiary shrink-0"></span>
+                <span class="font-semibold">Machine Learning &amp; XAI</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-tertiary shrink-0"></span>
+                <span class="font-semibold">System Architecture</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-tertiary shrink-0"></span>
+                <span class="font-semibold">Cybersecurity Engineering</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-tertiary shrink-0"></span>
+                <span class="font-semibold">Technical Pedagogy</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-8 pt-6 border-t border-outline-variant/20">
+            <span class="text-xs text-on-surface-variant uppercase tracking-widest block mb-1">Academic Standing</span>
+            <p class="font-headline font-bold text-primary text-sm">BSc (Hons) Computer Science</p>
+            <p class="text-xs text-tertiary font-semibold mt-0.5">Second Class Upper Division · KDU</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="mb-24 md:mb-32">
+      <div class="academic-margin">
+        <h2 class="font-headline text-3xl font-bold tracking-tight text-primary mb-12 flex items-center gap-4">
+          <span class="w-12 h-[2px] bg-primary"></span>
+          Certifications
+        </h2>
+        <div class="space-y-12">
+          <!-- Group 1 -->
+          <div>
+            <h3 class="font-headline text-sm font-bold text-on-surface-variant tracking-widest uppercase mb-6 flex items-center gap-3">
+              <span class="material-symbols-outlined text-tertiary text-lg" aria-hidden="true">code</span>
+              Technical &amp; Computer Science
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div class="p-6 bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow flex flex-col h-full border-t-2 border-transparent hover:border-tertiary rounded-lg">
+                <span class="material-symbols-outlined text-tertiary mb-4" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+                <h4 class="font-headline font-bold text-primary mb-1 leading-tight">Introduction to Java</h4>
+                <p class="text-xs text-on-surface-variant uppercase tracking-widest">SoloLearn</p>
+              </div>
+              <div class="p-6 bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow flex flex-col h-full border-t-2 border-transparent hover:border-tertiary rounded-lg">
+                <span class="material-symbols-outlined text-tertiary mb-4" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+                <h4 class="font-headline font-bold text-primary mb-1 leading-tight">Python for Beginners</h4>
+                <p class="text-xs text-on-surface-variant uppercase tracking-widest">Centre for Open &amp; Distance Learning - University of Moratuwa</p>
+              </div>
+              <div class="p-6 bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow flex flex-col h-full border-t-2 border-transparent hover:border-tertiary rounded-lg">
+                <span class="material-symbols-outlined text-tertiary mb-4" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+                <h4 class="font-headline font-bold text-primary mb-1 leading-tight">Sri Lanka Computer Competency License</h4>
+                <p class="text-xs text-on-surface-variant uppercase tracking-widest">NAITA</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 2 -->
+          <div>
+            <h3 class="font-headline text-sm font-bold text-on-surface-variant tracking-widest uppercase mb-6 flex items-center gap-3">
+              <span class="material-symbols-outlined text-tertiary text-lg" aria-hidden="true">record_voice_over</span>
+              Professional Communication
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div class="p-6 bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow flex flex-col h-full border-t-2 border-transparent hover:border-tertiary rounded-lg">
+                <span class="material-symbols-outlined text-tertiary mb-4" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+                <h4 class="font-headline font-bold text-primary mb-1 leading-tight">Visionary Communication</h4>
+                <p class="text-xs text-on-surface-variant uppercase tracking-widest">Toastmasters International</p>
+              </div>
+              <div class="p-6 bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow flex flex-col h-full border-t-2 border-transparent hover:border-tertiary rounded-lg">
+                <span class="material-symbols-outlined text-tertiary mb-4" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+                <h4 class="font-headline font-bold text-primary mb-1 leading-tight">Effective Coaching</h4>
+                <p class="text-xs text-on-surface-variant uppercase tracking-widest">Toastmasters International</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 3 -->
+          <div>
+            <h3 class="font-headline text-sm font-bold text-on-surface-variant tracking-widest uppercase mb-6 flex items-center gap-3">
+              <span class="material-symbols-outlined text-tertiary text-lg" aria-hidden="true">menu_book</span>
+              Legal &amp; Academic
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div class="p-6 bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow flex flex-col h-full border-t-2 border-transparent hover:border-tertiary rounded-lg">
+                <span class="material-symbols-outlined text-tertiary mb-4" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+                <h4 class="font-headline font-bold text-primary mb-1 leading-tight">Introduction to English Common Law</h4>
+                <p class="text-xs text-on-surface-variant uppercase tracking-widest">University of London (Coursera)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="mb-20">
+      <div class="academic-margin py-16 md:py-20 bg-tertiary-container/10 relative rounded-xl">
+        <div class="max-w-3xl ml-0 md:ml-12">
+          <p class="font-headline italic text-2xl md:text-3xl font-semibold text-primary/80 leading-relaxed relative">
+            "The intersection of military precision and technical innovation is where national resilience is forged. My objective is to lead the next generation of strategic intelligence systems."
+          </p>
+          <div class="mt-8 flex items-center gap-4">
+            <div class="w-8 h-8 rounded-full bg-tertiary"></div>
+            <span class="font-headline font-bold tracking-tighter text-primary">Mission Statement</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full pt-16 pb-8 bg-slate-100 dark:bg-slate-900">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-6 md:px-8 max-w-7xl mx-auto">
+      <div>
+        <div class="text-lg font-bold text-blue-900 dark:text-blue-50 font-headline mb-4">The Strategic Scholar</div>
+        <p class="font-body text-sm leading-relaxed text-slate-600 dark:text-slate-400 max-w-xs">
+          Blending military discipline with computer science excellence in AI, cybersecurity, and education.
+        </p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span class="font-bold text-blue-900 dark:text-blue-100 text-xs uppercase tracking-widest mb-2">Navigation</span>
+        <a class="text-slate-600 dark:text-slate-400 hover:text-amber-600 hover:underline decoration-amber-500 decoration-2 underline-offset-4 transition-all text-sm w-max" href="index.html">Home</a>
+        <a class="text-slate-600 dark:text-slate-400 hover:text-amber-600 hover:underline decoration-amber-500 decoration-2 underline-offset-4 transition-all text-sm w-max" href="about.html">About &amp; SOP</a>
+        <a class="text-slate-600 dark:text-slate-400 hover:text-amber-600 hover:underline decoration-amber-500 decoration-2 underline-offset-4 transition-all text-sm w-max" href="research.html">Research &amp; Publications</a>
+        <a class="text-slate-600 dark:text-slate-400 hover:text-amber-600 hover:underline decoration-amber-500 decoration-2 underline-offset-4 transition-all text-sm w-max" href="teaching.html">Teaching &amp; Workshops</a>
+      </div>
+      <div class="flex flex-col justify-between items-start md:items-end gap-4">
+        <div class="flex flex-col items-start md:items-end gap-2">
+          <span class="font-bold text-blue-900 dark:text-blue-100 text-xs uppercase tracking-widest mb-1">Connect</span>
+          <div class="flex flex-wrap items-center gap-4 text-sm">
+            <a class="text-slate-600 dark:text-slate-400 hover:text-amber-600 hover:underline decoration-amber-500 decoration-2 underline-offset-4 transition-all" href="contact.html">Contact</a>
+            <a class="text-slate-600 dark:text-slate-400 hover:text-amber-600 hover:underline decoration-amber-500 decoration-2 underline-offset-4 transition-all" href="https://www.linkedin.com/in/dahamyakandawala" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="text-slate-600 dark:text-slate-400 hover:text-amber-600 hover:underline decoration-amber-500 decoration-2 underline-offset-4 transition-all" href="mailto:dahamharshana@icloud.com">Email</a>
+          </div>
+        </div>
+        <p class="font-body text-sm leading-relaxed text-slate-600 dark:text-slate-400 text-left md:text-right">
+          © 2026 Y. L. Daham H. Yakandawala · The Strategic Scholar. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

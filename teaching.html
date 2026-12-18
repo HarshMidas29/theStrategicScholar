@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+        document.documentElement.classList.remove('light', 'dark');
+        document.documentElement.classList.add(saved);
+      } else {
+        document.documentElement.classList.remove('light', 'dark');
+        document.documentElement.classList.add(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      }
+    } catch {}
+  </script>
+  <title>Teaching &amp; Leadership | The Strategic Scholar</title>
+  <meta name="description" content="Teaching philosophy, A/L ICT tutoring, and leadership &amp; public speaking workshops by Y. L. Daham H. Yakandawala."/>
+  <meta name="author" content="Y. L. Daham H. Yakandawala"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2300113a'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23f7e382'%3ESS%3C/text%3E%3C/svg%3E"/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="tailwind-config.js"></script>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-tertiary-fixed selection:text-on-tertiary-fixed">
+  <!-- TopNavBar -->
+  <header class="sticky top-0 w-full z-50 glass-nav shadow-sm dark:shadow-none">
+    <nav class="flex justify-between items-center px-6 md:px-8 py-4 max-w-7xl mx-auto" aria-label="Primary">
+      <a href="index.html" class="text-xl font-bold tracking-tighter text-blue-900 dark:text-blue-50 font-['Manrope']">
+        The Strategic Scholar
+      </a>
+      <div class="hidden md:flex items-center gap-8 font-['Manrope'] tracking-tight font-semibold">
+        <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-50 transition-colors" href="index.html">Home</a>
+        <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-50 transition-colors" href="about.html">About</a>
+        <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-50 transition-colors" href="research.html">Research</a>
+        <a class="text-blue-900 dark:text-blue-50 border-b-2 border-amber-500 pb-1 transition-colors" href="teaching.html" aria-current="page">Teaching</a>
+        <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-50 transition-colors" href="cv.html">CV</a>
+        <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-50 transition-colors" href="contact.html">Contact</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-900 transition-all theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+          <span class="material-symbols-outlined text-blue-900 dark:text-blue-100" aria-hidden="true">dark_mode</span>
+        </button>
+        <button type="button" id="mobile-nav-open" class="md:hidden p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-900 transition-all" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <span class="material-symbols-outlined text-blue-900 dark:text-blue-100" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <dialog id="mobile-nav-drawer" class="nav-drawer" aria-label="Site navigation">
+    <div class="flex flex-col h-full p-6">
+      <div class="flex items-center justify-between pb-6 border-b border-outline-variant/30">
+        <a href="index.html" class="text-lg font-bold tracking-tighter text-primary font-headline">The Strategic Scholar</a>
+        <button type="button" id="mobile-nav-close" class="p-2 rounded-full hover:bg-surface-container transition-colors" aria-label="Close navigation menu" autofocus>
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <ul class="flex flex-col gap-2 py-6 font-headline font-semibold text-base">
+        <li><a class="block px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="index.html">Home</a></li>
+        <li><a class="block px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="about.html">About</a></li>
+        <li><a class="block px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="research.html">Research</a></li>
+        <li><a class="block px-4 py-3 rounded-lg bg-secondary-container text-primary font-bold" href="teaching.html" aria-current="page">Teaching</a></li>
+        <li><a class="block px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="cv.html">CV</a></li>
+        <li><a class="block px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <main class="max-w-7xl mx-auto px-6 md:px-8 py-16 md:py-20">
+    <!-- Header Section -->
+    <section class="mb-20 md:mb-24 flex flex-col md:flex-row items-start md:items-end justify-between gap-8">
+      <div class="max-w-2xl">
+        <span class="text-tertiary font-label font-semibold tracking-widest text-xs uppercase mb-4 block">Academic Portfolio</span>
+        <h1 class="text-5xl md:text-7xl font-headline font-extrabold text-primary tracking-tighter leading-tight">
+          Pedagogy &amp; <br/>Leadership.
+        </h1>
+      </div>
+      <div class="text-left md:text-right">
+        <p class="text-secondary font-medium italic">"The disciplined mind is the <br class="hidden md:inline"/>strongest weapon."</p>
+      </div>
+    </section>
+
+    <!-- Teaching Philosophy: Formal Blockquote -->
+    <section id="philosophy" class="mb-24 md:mb-32">
+      <h2 class="sr-only">Teaching Philosophy</h2>
+      <div class="grid grid-cols-12 gap-8">
+        <div class="col-span-12 md:col-start-2 md:col-span-10">
+          <div class="relative bg-tertiary-container/10 p-8 sm:p-12 md:pl-24 border-l-4 border-tertiary rounded-r-xl">
+            <span class="text-tertiary/20 absolute -top-6 left-4 md:left-8 text-7xl md:text-9xl font-headline select-none pointer-events-none" aria-hidden="true">“</span>
+            <blockquote class="text-xl sm:text-2xl md:text-3xl font-headline italic leading-snug text-primary mb-8 relative z-10">
+              My teaching philosophy is anchored in the principles of disciplined intellect and student-centered mentorship. Drawing from my leadership experience in the Sri Lanka Air Force, I view the classroom not merely as a space for information transfer, but as a strategic environment where technical precision meets cognitive agility. I aim to cultivate scholars who are not just proficient in ICT, but who possess the command and resilience to lead technical teams in high-pressure environments.
+            </blockquote>
+            <div class="flex items-center gap-4">
+              <div class="h-px w-12 bg-tertiary"></div>
+              <cite class="not-italic font-label font-bold text-primary uppercase tracking-widest text-sm">The Strategic Scholar</cite>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Pillars Section: Tonal Layering -->
+    <section class="mb-24 md:mb-32" aria-labelledby="pillars-heading">
+      <h2 id="pillars-heading" class="sr-only">Core Pedagogical Pillars</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-0 overflow-hidden rounded-xl">
+        <div class="bg-surface-container-low p-10 md:p-12 flex flex-col gap-6">
+          <span class="material-symbols-outlined text-4xl text-tertiary" aria-hidden="true">military_tech</span>
+          <h3 class="text-2xl font-headline font-bold text-primary">Disciplined Command</h3>
+          <p class="text-on-surface-variant leading-relaxed">Applying military rigour to academic schedules and technical execution, ensuring every student masters the standard before innovating beyond it.</p>
+        </div>
+        <div class="bg-surface-container p-10 md:p-12 flex flex-col gap-6">
+          <span class="material-symbols-outlined text-4xl text-tertiary" aria-hidden="true">groups</span>
+          <h3 class="text-2xl font-headline font-bold text-primary">Student-Centered</h3>
+          <p class="text-on-surface-variant leading-relaxed">Adapting complex technical concepts to individual learning trajectories, much like tailoring tactical briefings for diverse mission specialists.</p>
+        </div>
+        <div class="bg-surface-container-high p-10 md:p-12 flex flex-col gap-6">
+          <span class="material-symbols-outlined text-4xl text-tertiary" aria-hidden="true">architecture</span>
+          <h3 class="text-2xl font-headline font-bold text-primary">Technical Precision</h3>
+          <p class="text-on-surface-variant leading-relaxed">Focusing on the architecture of thought. Teaching students not just the 'how' of ICT, but the foundational 'why' behind secure, efficient systems.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Experience: Block-Stream Timeline -->
+    <section class="mb-24 md:mb-32">
+      <div class="flex items-center gap-6 mb-12">
+        <h2 class="text-3xl font-headline font-bold text-primary">Academic &amp; Training Experience</h2>
+        <div class="flex-grow h-px bg-outline-variant/30"></div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <!-- Experience Item 1 -->
+        <div class="grid grid-cols-12 bg-surface-container-low hover:bg-surface-container-high transition-colors group rounded-lg overflow-hidden">
+          <div class="col-span-12 md:col-span-3 p-6 md:p-8 flex flex-col justify-center border-b md:border-b-0 md:border-r border-outline-variant/20">
+            <span class="text-primary font-label font-bold text-sm tracking-widest uppercase">2019 — 2020</span>
+            <p class="text-tertiary font-bold mt-2">ICT Tutor</p>
+          </div>
+          <div class="col-span-12 md:col-span-9 p-6 md:p-8">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="w-1 h-12 bg-tertiary mt-1 shrink-0"></div>
+              <div>
+                <h3 class="text-xl font-headline font-bold text-primary">A/L ICT Tutoring</h3>
+                <p class="text-secondary font-medium">Advanced Level Preparation Specialist</p>
+              </div>
+            </div>
+            <p class="text-on-surface-variant leading-relaxed max-w-3xl">Mentoring high-school students through rigorous Advanced Level ICT modules. Focused on delivering technical clarity and mastering key academic concepts required for examination success.</p>
+          </div>
+        </div>
+
+        <!-- Experience Item 2 -->
+        <div class="grid grid-cols-12 bg-surface-container-high hover:bg-surface-container-highest transition-colors group rounded-lg overflow-hidden">
+          <div class="col-span-12 md:col-span-3 p-6 md:p-8 flex flex-col justify-center border-b md:border-b-0 md:border-r border-outline-variant/20">
+            <span class="text-primary font-label font-bold text-sm tracking-widest uppercase">2018 — Present</span>
+            <p class="text-tertiary font-bold mt-2">Training Lead</p>
+          </div>
+          <div class="col-span-12 md:col-span-9 p-6 md:p-8">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="w-1 h-12 bg-tertiary mt-1 shrink-0"></div>
+              <div>
+                <h3 class="text-xl font-headline font-bold text-primary">Communication Training &amp; Workshops</h3>
+                <p class="text-secondary font-medium">Public Speaking &amp; Compeering Specialist</p>
+              </div>
+            </div>
+            <p class="text-on-surface-variant leading-relaxed max-w-3xl">Designing and delivering specialized training in public speaking and compeering. Tailored for school students, undergraduates, and working professionals to enhance vocal authority and stage presence in formal environments.</p>
+          </div>
+        </div>
+
+        <!-- Experience Item 3 -->
+        <div class="grid grid-cols-12 bg-surface-container-low hover:bg-surface-container-high transition-colors group rounded-lg overflow-hidden">
+          <div class="col-span-12 md:col-span-3 p-6 md:p-8 flex flex-col justify-center border-b md:border-b-0 md:border-r border-outline-variant/20">
+            <span class="text-primary font-label font-bold text-sm tracking-widest uppercase">2018 — Present</span>
+            <p class="text-tertiary font-bold mt-2">Workshop Facilitator</p>
+          </div>
+          <div class="col-span-12 md:col-span-9 p-6 md:p-8">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="w-1 h-12 bg-tertiary mt-1 shrink-0"></div>
+              <div>
+                <h3 class="text-xl font-headline font-bold text-primary">Leadership Training &amp; Workshops</h3>
+                <p class="text-secondary font-medium">Team Building &amp; Leadership Development</p>
+              </div>
+            </div>
+            <p class="text-on-surface-variant leading-relaxed max-w-3xl">Conducting interactive, hands-on workshops focused on leadership dynamics and team-building strategies. Engaging school students, undergraduates, and professionals in practical exercises that build command and collective resilience.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Anchor: Workshop Inquiry Card (Mobile-safe height instead of aspect-[21/9]) -->
+    <section class="mb-16 md:mb-24">
+      <div class="relative rounded-2xl overflow-hidden min-h-[320px] md:min-h-[380px] flex items-center p-8 md:p-14 bg-primary">
+        <img
+          alt="Minimalist modern library interior with sunlit wooden desks and architectural lines"
+          loading="lazy"
+          class="absolute inset-0 w-full h-full object-cover"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0bukHgUrzDAHHAYLjP2u41R6r9w5nhrY8g-nnHQslCOEvLniJzH2zFKURW8xGQYlDtuV6x39mJqn4MVR6nXpVHev1ta_TsdQHu4vn7qaB3F02Hk49MwejAEDyxiFkANYbxZDWy8kSPK1OdgLzkKwIbb8Ai_rj5ZqtTs8fyWBO83XMC0BNZ5UGhrYDogIoR33Oqym5G88KK2p9NSxXEcpsoxjnksgC8kaOtOqAoFIOGDHqmgSujAVh1dzjorQziOve49iAeFUhjWh0"
+        />
+        <div class="absolute inset-0 bg-primary/70 backdrop-blur-[2px]"></div>
+        <div class="relative z-10 max-w-xl">
+          <h2 class="text-3xl md:text-4xl font-headline font-bold text-white mb-4 md:mb-6">Inspiring Leadership &amp; Masterful Communication.</h2>
+          <p class="text-blue-100/90 text-base md:text-lg mb-8 leading-relaxed">Bridging the gap between conceptual knowledge and professional mastery. I offer specialized workshops in leadership development and public speaking for students and professionals. Get in touch to discuss hosting a training session for your organization.</p>
+          <a href="contact.html" class="inline-flex bg-tertiary text-on-tertiary px-8 py-3.5 rounded-md font-bold hover:opacity-90 transition-all items-center gap-2 w-max">
+            <span>Inquire for Workshops</span>
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full pt-16 pb-8 bg-slate-100 dark:bg-slate-900">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-6 md:px-8 max-w-7xl mx-auto">
+      <div>
+        <div class="text-lg font-bold text-blue-900 dark:text-blue-50 font-headline mb-4">The Strategic Scholar</div>
+        <p class="font-body text-sm leading-relaxed text-slate-600 dark:text-slate-400 max-w-xs">
+          Blending military discipline with computer science excellence in AI, cybersecurity, and education.
+        </p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span class="font-bold text-blue-900 dark:text-blue-100 text-xs uppercase tracking-widest mb-2">Navigation</span>
+        <a class="text-slate-600 dark:text-slate-400 hover:text-amber-600 hover:underline decoration-amber-500 decoration-2 underline-offset-4 transition-all text-sm w-max" href="research.html">Research Publications</a>
+        <a class="text-amber-600 dark:text-amber-400 font-bold hover:underline decoration-amber-500 decoration-2 underline-offset-4 transition-all text-sm w-max" href="teaching.html#philosophy">Teaching Philosophy</a>
+        <a class="text-slate-600 dark:text-slate-400 hover:text-amber-600 hover:underline decoration-amber-500 decoration-2 underline-offset-4 transition-all text-sm w-max" href="cv.html">Academic CV</a>
+      </div>
+      <div class="flex flex-col justify-between items-start md:items-end gap-4">
+        <div class="flex flex-col items-start md:items-end gap-2">
+          <span class="font-bold text-blue-900 dark:text-blue-100 text-xs uppercase tracking-widest mb-1">Connect</span>
+          <div class="flex flex-wrap items-center gap-4 text-sm">
+            <a class="text-slate-600 dark:text-slate-400 hover:text-amber-600 hover:underline decoration-amber-500 decoration-2 underline-offset-4 transition-all" href="contact.html">Contact</a>
+            <a class="text-slate-600 dark:text-slate-400 hover:text-amber-600 hover:underline decoration-amber-500 decoration-2 underline-offset-4 transition-all" href="https://www.linkedin.com/in/dahamyakandawala" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="text-slate-600 dark:text-slate-400 hover:text-amber-600 hover:underline decoration-amber-500 decoration-2 underline-offset-4 transition-all" href="mailto:dahamharshana@icloud.com">Email</a>
+          </div>
+        </div>
+        <p class="font-body text-sm leading-relaxed text-slate-600 dark:text-slate-400 text-left md:text-right">
+          © 2026 Y. L. Daham H. Yakandawala · The Strategic Scholar. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

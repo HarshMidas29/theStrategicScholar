@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+        document.documentElement.classList.remove('light', 'dark');
+        document.documentElement.classList.add(saved);
+      } else {
+        document.documentElement.classList.remove('light', 'dark');
+        document.documentElement.classList.add(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      }
+    } catch {}
+  </script>
+  <title>Research &amp; Publications | The Strategic Scholar</title>
+  <meta name="description" content="Published papers and applied research in Explainable AI (XAI), cybersecurity phishing detection, computer vision, and IoT systems by Y. L. Daham H. Yakandawala."/>
+  <meta name="author" content="Y. L. Daham H. Yakandawala"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2300113a'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23f7e382'%3ESS%3C/text%3E%3C/svg%3E"/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="tailwind-config.js"></script>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-tertiary-fixed selection:text-on-tertiary-fixed">
+  <!-- TopNavBar -->
+  <header class="sticky top-0 w-full z-50 glass-nav shadow-sm dark:shadow-none">
+    <nav class="flex justify-between items-center px-6 md:px-8 py-4 max-w-7xl mx-auto" aria-label="Primary">
+      <a href="index.html" class="text-xl font-bold tracking-tighter text-blue-900 dark:text-blue-50 font-['Manrope']">
+        The Strategic Scholar
+      </a>
+      <div class="hidden md:flex items-center gap-8 font-['Manrope'] tracking-tight font-semibold">
+        <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-50 transition-colors" href="index.html">Home</a>
+        <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-50 transition-colors" href="about.html">About</a>
+        <a class="text-blue-900 dark:text-blue-50 border-b-2 border-amber-500 pb-1 transition-colors" href="research.html" aria-current="page">Research</a>
+        <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-50 transition-colors" href="teaching.html">Teaching</a>
+        <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-50 transition-colors" href="cv.html">CV</a>
+        <a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-50 transition-colors" href="contact.html">Contact</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-900 transition-all theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+          <span class="material-symbols-outlined text-blue-900 dark:text-blue-100" aria-hidden="true">dark_mode</span>
+        </button>
+        <button type="button" id="mobile-nav-open" class="md:hidden p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-900 transition-all" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <span class="material-symbols-outlined text-blue-900 dark:text-blue-100" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <dialog id="mobile-nav-drawer" class="nav-drawer" aria-label="Site navigation">
+    <div class="flex flex-col h-full p-6">
+      <div class="flex items-center justify-between pb-6 border-b border-outline-variant/30">
+        <a href="index.html" class="text-lg font-bold tracking-tighter text-primary font-headline">The Strategic Scholar</a>
+        <button type="button" id="mobile-nav-close" class="p-2 rounded-full hover:bg-surface-container transition-colors" aria-label="Close navigation menu" autofocus>
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <ul class="flex flex-col gap-2 py-6 font-headline font-semibold text-base">
+        <li><a class="block px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="index.html">Home</a></li>
+        <li><a class="block px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="about.html">About</a></li>
+        <li><a class="block px-4 py-3 rounded-lg bg-secondary-container text-primary font-bold" href="research.html" aria-current="page">Research</a></li>
+        <li><a class="block px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="teaching.html">Teaching</a></li>
+        <li><a class="block px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="cv.html">CV</a></li>
+        <li><a class="block px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <main class="max-w-7xl mx-auto px-6 md:px-8 py-16">
+    <!-- Hero Section -->
+    <section class="mb-20">
+      <h1 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter text-primary mb-6">
+        Research &amp; <br/><span class="text-tertiary">Publications</span>
+      </h1>
+      <p class="text-lg text-secondary max-w-2xl leading-relaxed">
+        Exploring the intersection of Explainable AI and Cybersecurity. My work focuses on creating transparent, high-integrity systems for critical infrastructure and human-centric applications.
+      </p>
+    </section>
+
+    <!-- Research Interests (Asymmetrical Layout) -->
+    <section class="mb-24 flex flex-col md:flex-row gap-12 items-start">
+      <div class="md:w-1/3">
+        <span class="font-headline text-sm uppercase tracking-[0.2em] text-tertiary font-bold mb-4 block">Core Focus</span>
+        <h2 class="font-headline text-3xl font-bold text-primary">Research Interests</h2>
+      </div>
+      <div class="md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+        <div class="bg-surface-container p-8 rounded-lg flex items-center gap-4 hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined text-tertiary text-3xl" aria-hidden="true">psychology</span>
+          <span class="font-headline font-bold text-primary">AI &amp; XAI</span>
+        </div>
+        <div class="bg-surface-container p-8 rounded-lg flex items-center gap-4 hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined text-tertiary text-3xl" aria-hidden="true">shield</span>
+          <span class="font-headline font-bold text-primary">Cybersecurity</span>
+        </div>
+        <div class="bg-surface-container p-8 rounded-lg flex items-center gap-4 hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined text-tertiary text-3xl" aria-hidden="true">groups</span>
+          <span class="font-headline font-bold text-primary">Human-Centered Computing</span>
+        </div>
+        <div class="bg-surface-container p-8 rounded-lg flex items-center gap-4 hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined text-tertiary text-3xl" aria-hidden="true">terminal</span>
+          <span class="font-headline font-bold text-primary">Software Engineering</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statement of Purpose (Formal Blockquote) -->
+    <section class="mb-24">
+      <div class="relative px-6 sm:px-12 md:px-24 py-12">
+        <div class="absolute inset-0 bg-tertiary/10 rounded-xl -z-10"></div>
+        <blockquote class="font-headline text-2xl md:text-3xl italic text-primary leading-snug max-w-4xl">
+          "Integrity in intelligence is not just about accuracy, but about transparency. My mission is to bridge the gap between complex neural architectures and human-understandable decision frameworks."
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Projects Gallery -->
+    <section class="space-y-12">
+      <h2 class="font-headline text-4xl font-extrabold text-primary mb-12">Published Research</h2>
+      <div class="grid grid-cols-1 gap-8">
+        <!-- Project 1: XAI Phishing -->
+        <article class="bg-surface-container-lowest p-8 md:p-12 relative overflow-hidden group hover:shadow-xl transition-shadow duration-500 rounded-xl">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary group-hover:w-2 transition-all"></div>
+          <div class="flex flex-col md:flex-row gap-8 md:gap-12">
+            <div class="md:w-1/2">
+              <div class="flex flex-wrap items-center gap-3 mb-4">
+                <span class="bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider font-label">IEEE Conference</span>
+                <span class="bg-tertiary-container/20 text-tertiary px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider font-label">Published</span>
+              </div>
+              <h3 class="font-headline text-3xl font-extrabold text-primary mb-6">Explainable AI for Phishing Detection</h3>
+              <p class="text-secondary leading-relaxed mb-8">
+                A framework designed to identify malicious URLs while providing local explanations for why specific sites are flagged, increasing user trust in automated security systems.
+              </p>
+              <div class="space-y-6">
+                <div>
+                  <h4 class="text-xs font-bold text-tertiary uppercase tracking-widest mb-2 font-label">Research Impact</h4>
+                  <p class="text-on-surface text-sm">Reduced false positives by 18% and provided visual heatmaps for security analysts to verify automated decisions.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="text-xs bg-surface-container px-3 py-1 rounded font-medium text-secondary">Python</span>
+                  <span class="text-xs bg-surface-container px-3 py-1 rounded font-medium text-secondary">LIME</span>
+                  <span class="text-xs bg-surface-container px-3 py-1 rounded font-medium text-secondary">SVM</span>
+                </div>
+              </div>
+            </div>
+            <div class="md:w-1/2 aspect-video overflow-hidden rounded-lg bg-surface-container">
+              <img
+                alt="Abstract digital representation of a cybersecurity network with glowing blue lines and node points"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7GD4l4mfu2ZdmX4hBx5SfX8vcu8VAFsJMX0Bv4piJZ7w6-_kNP1G4_X-xKvT9gWn8GreftI1ncSPotVqThPjXkeFAhXuZv5V7vDAVdZiKEwNVKt7qm5jiHVTY3UIyVJQuGnTiAJmEcEkYCN6M7aNhGwOnfRZl2R7tPRC1LbsbJx07XuqV86X1XoIYHQGrytIL5xd6yHQQzizr733yTyPeVFfUsSDxEwH1sn8YeMvr3Mh50fpoXqhj-8bXaeEa3wU3uMzQBQU0BKdP"
+              />
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: XAI Feasibility -->
+        <article class="bg-surface-container-low p-8 md:p-12 relative overflow-hidden group rounded-xl">
+          <div class="flex flex-col md:flex-row-reverse gap-8 md:gap-12">
+            <div class="md:w-1/2">
+              <div class="flex flex-wrap items-center gap-3 mb-4">
+                <span class="bg-tertiary-container/20 text-tertiary px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider font-label">Published</span>
+                <span class="bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider font-label">KDU IRC 2023</span>
+              </div>
+              <h3 class="font-headline text-3xl font-extrabold text-primary mb-6">XAI Feasibility Study</h3>
+              <p class="text-secondary leading-relaxed mb-8">
+                A comprehensive evaluation of Explainable AI methodologies in highly regulated environments, identifying the trade-offs between model complexity and interpretability.
+              </p>
+              <div class="space-y-6">
+                <div>
+                  <h4 class="text-xs font-bold text-tertiary uppercase tracking-widest mb-2 font-label">Research Impact</h4>
+                  <p class="text-on-surface text-sm">Established a benchmark for selecting XAI techniques based on specific industry compliance requirements.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="text-xs bg-surface-container-highest px-3 py-1 rounded font-medium text-secondary">LIME</span>
+                  <span class="text-xs bg-surface-container-highest px-3 py-1 rounded font-medium text-secondary">Decision Trees</span>
+                  <span class="text-xs bg-surface-container-highest px-3 py-1 rounded font-medium text-secondary">Ethics Frameworks</span>
+                </div>
+              </div>
+            </div>
+            <div class="md:w-1/2 aspect-video overflow-hidden rounded-lg bg-surface-container">
+              <img
+                alt="Conceptual visualization of data processing and artificial intelligence with digital fiber optic light trails"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL4qn5M-RdBuE9TzyTCrC8MQCmgb6V7rIBphIT7-js5SXxlLJfksrSdBhO7XbDHH2buSqrzYfalpbCP_kR4Y2uohX-TU5WTxoXcaAM2xoHjCCZm8Q0pcw2GzzoGvoZeZUjHH83q0Kej8w4qelVBmA59wtCAZt-NICj4oUA1yibUcDqTuXqtCLCS37XhuG8Tgqh-CNTVMCQQFYRfp_XsCKv6uyD2rz-Cy-0aRfrwmrdkvIMd7zwg3nCUuwQhPvsaafshWfHMmk4r5Up"
+              />
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-20">
+        <h2 class="font-headline text-4xl font-extrabold text-primary mb-12">Other Key Research &amp; Engineering Projects</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8" id="other-researches-grid">
+          <article class="bg-surface-container p-8 rounded-lg relative group overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-tertiary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <span class="material-symbols-outlined text-tertiary mb-6 text-4xl" aria-hidden="true">visibility</span>
+            <h3 class="font-headline text-2xl font-extrabold text-primary mb-4">Driver Sleep Detection System</h3>
+            <p class="text-secondary text-sm leading-relaxed mb-6">
+              Real-time computer vision system using facial landmark detection to monitor EAR (Eye Aspect Ratio) and alert drivers of fatigue.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="text-[10px] bg-white/50 px-2 py-0.5 rounded uppercase font-bold text-secondary">OpenCV</span>
+              <span class="text-[10px] bg-white/50 px-2 py-0.5 rounded uppercase font-bold text-secondary">Dlib</span>
+            </div>
+            <p class="text-xs border-t border-outline-variant pt-4 text-primary font-semibold">Impact: 96% accuracy in low-light conditions.</p>
+          </article>
+
+          <article class="bg-surface-container p-8 rounded-lg relative group overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-tertiary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <span class="material-symbols-outlined text-tertiary mb-6 text-4xl" aria-hidden="true">sensor_door</span>
+            <h3 class="font-headline text-2xl font-extrabold text-primary mb-4">Number Plate Detection Gate System</h3>
+            <p class="text-secondary text-sm leading-relaxed mb-6">
+              Automated campus entry management using ANPR technology integrated with real-time database verification.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="text-[10px] bg-white/50 px-2 py-0.5 rounded uppercase font-bold text-secondary">OpenCV</span>
+            </div>
+            <p class="text-xs border-t border-outline-variant pt-4 text-primary font-semibold">Impact: Automated log management for 500+ daily vehicles.</p>
+          </article>
+        </div>
+
+        <div id="featured-research-container">
+          <article class="bg-primary text-on-primary p-8 md:p-12 rounded-lg relative overflow-hidden group">
+            <div class="absolute right-0 bottom-0 opacity-10 translate-x-1/4 translate-y-1/4 pointer-events-none">
+              <span class="material-symbols-outlined text-[240px] md:text-[300px]" aria-hidden="true">home_iot_device</span>
+            </div>
+            <div class="relative z-10 max-w-2xl">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="bg-tertiary text-on-tertiary px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider font-label">In Progress</span>
+              </div>
+              <h3 class="font-headline text-3xl md:text-4xl font-extrabold mb-6 tracking-tight">Paw-Pal Smart Pet Care System</h3>
+              <p class="text-on-primary-container text-lg leading-relaxed mb-8">
+                An IoT-based solution for monitoring, feeding, and interacting with pets while away from home.
+              </p>
+              <div class="grid grid-cols-2 gap-8">
+                <div>
+                  <h4 class="text-xs font-bold text-tertiary-fixed uppercase tracking-widest mb-2 font-label">Technologies</h4>
+                  <p class="text-sm">IoT and Arduino</p>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-tertiary-fixed uppercase tracking-widest mb-2 font-label">Status</h4>
+                  <p class="text-sm">In Progress</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full pt-16 pb-8 bg-slate-100 dark:bg-slate-900 mt-20">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-6 md:px-8 max-w-7xl mx-auto">
+      <div>
+        <div class="text-lg font-bold text-blue-900 dark:text-blue-50 font-headline mb-4">The Strategic Scholar</div>
+        <p class="font-body text-sm leading-relaxed text-slate-600 dark:text-slate-400 max-w-xs">
+          Blending military discipline with computer science excellence in AI, cybersecurity, and education.
+        </p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span class="font-bold text-blue-900 dark:text-blue-100 text-xs uppercase tracking-widest mb-2">Navigation</span>
+        <a class="text-slate-600 dark:text-slate-400 hover:text-amber-600 hover:underline decoration-amber-500 decoration-2 underline-offset-4 transition-all text-sm w-max" href="about.html">About &amp; SOP</a>
+        <a class="text-slate-600 dark:text-slate-400 hover:text-amber-600 hover:underline decoration-amber-500 decoration-2 underline-offset-4 transition-all text-sm w-max" href="teaching.html">Teaching &amp; Workshops</a>
+        <a class="text-amber-600 dark:text-amber-400 font-bold hover:underline decoration-amber-500 decoration-2 underline-offset-4 transition-all text-sm w-max" href="cv.html">Curriculum Vitae</a>
+      </div>
+      <div class="flex flex-col justify-between items-start md:items-end gap-4">
+        <div class="flex flex-col items-start md:items-end gap-2">
+          <span class="font-bold text-blue-900 dark:text-blue-100 text-xs uppercase tracking-widest mb-1">Connect</span>
+          <div class="flex flex-wrap items-center gap-4 text-sm">
+            <a class="text-slate-600 dark:text-slate-400 hover:text-amber-600 hover:underline decoration-amber-500 decoration-2 underline-offset-4 transition-all" href="contact.html">Contact</a>
+            <a class="text-slate-600 dark:text-slate-400 hover:text-amber-600 hover:underline decoration-amber-500 decoration-2 underline-offset-4 transition-all" href="https://www.linkedin.com/in/dahamyakandawala" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="text-slate-600 dark:text-slate-400 hover:text-amber-600 hover:underline decoration-amber-500 decoration-2 underline-offset-4 transition-all" href="mailto:dahamharshana@icloud.com">Email</a>
+          </div>
+        </div>
+        <p class="font-body text-sm leading-relaxed text-slate-600 dark:text-slate-400 text-left md:text-right">
+          © 2026 Y. L. Daham H. Yakandawala · The Strategic Scholar. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
